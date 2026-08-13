@@ -47,7 +47,9 @@ function getBestMedia(
 function getThumbnail(value: string): string | undefined {
   const metadata = parseMediaMetadata(value);
 
-  return metadata?.thumbnailurl || undefined;
+  const bestMedia = getBestMedia(metadata);
+
+  return metadata?.thumbnailurl || bestMedia?.url || undefined;
 }
 
 function formatEngagementCount(num: number): string {
@@ -171,7 +173,6 @@ function getProfileDescription(
   const stats = [
     data.followers ? `${formatCount(data.followers)} followers` : null,
     data.numberofposts ? `${formatCount(data.numberofposts)} posts` : null,
-    data.subscribers ? `${formatCount(data.subscribers)} subscribers` : null,
     data.following ? `${formatCount(data.following)} following` : null,
   ].filter(Boolean);
 
