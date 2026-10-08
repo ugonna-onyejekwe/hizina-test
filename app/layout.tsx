@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { siteMetadata } from "@/lib/seo";
 import { helvetica, nimbusSans } from "./fonts";
 import NextTopLoader from "nextjs-toploader";
+import { Toaster } from "@/components/ui/toast";
 
 export const metadata = siteMetadata;
 
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <NextTopLoader color="var(--primary)" height={3} showSpinner={false} />
 
         {children}
+        <Toaster />
       </body>
     </html>
   );
