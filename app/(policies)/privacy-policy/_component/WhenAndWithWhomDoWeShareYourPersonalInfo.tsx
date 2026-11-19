@@ -28,7 +28,8 @@ const WhenAndWithWhomDoWeShareYourPersonalInfo = () => {
           </li>
 
           <li>
-            {` ${(<b>When we use Google Maps Platform APIs.</b>)} We may share your
+            <b>When we use Google Maps Platform APIs.</b>
+            {` We may share your
             information with certain Google Maps Platform APIs (e.g. Google Maps
             API, Places API). Google Maps uses GPS, Wi-Fi, and cell towers to
             estimate your location. GPS is accurate to about 20 meters, while
@@ -69,7 +70,8 @@ const WhenAndWithWhomDoWeShareYourPersonalInfo = () => {
           </li>
 
           <li>
-            {`${(<b>Offer Wall.</b>)} Our application(s) may display a third-party
+            <b>Offer Wall.</b>
+            {` Our application(s) may display a third-party
             hosted 'offer wall'. Such an offer wall allows third-party
             advertisers to offer virtual currency, gifts, or other items to
             users in return for the acceptance and completion of an
