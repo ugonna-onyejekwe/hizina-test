@@ -246,12 +246,25 @@ export function getProductShareDescription(
       ? `${product.currency}${product.price.toLocaleString()}`
       : undefined;
 
+  const discount =
+    product.oldPrice !== undefined && product.price !== undefined
+      ? `${Math.round(
+          ((product.oldPrice - product.price) / product.oldPrice) * 100,
+        )}% off`
+      : undefined;
+
+  const firstLine = [price, discount].filter(Boolean).join(" · ");
+
   const description = product.description
     ?.replace(/\s+/g, " ")
     .trim()
     .slice(0, 90);
 
-  return `${[price, description ? `${description}...` : undefined]
+  return [
+    firstLine,
+    description ? `${description}...` : undefined,
+    "Shop on Hizina.",
+  ]
     .filter(Boolean)
-    .join(" · ")}\nShop on Hizina.`;
+    .join(" | ");
 }
