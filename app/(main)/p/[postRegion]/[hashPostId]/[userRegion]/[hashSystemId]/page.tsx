@@ -31,6 +31,8 @@ export async function generateMetadata({
     postId: hashPostId,
   });
 
+  console.log(result);
+
   if (!result.data) {
     return {
       title: DEFAULT_TITLE,
@@ -62,6 +64,8 @@ export async function generateMetadata({
   }
 
   const preview = getPostPreview(result.data);
+
+  console.log(preview);
 
   const title = preview.title || DEFAULT_TITLE;
   const description = preview.description || DEFAULT_DESCRIPTION;
