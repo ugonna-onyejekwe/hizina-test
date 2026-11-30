@@ -3,6 +3,7 @@ import type {
   PostMetadata,
   ProfileMetadata,
 } from "@/types/metadata";
+import { ProductDataType, ProductImageType } from "@/types/products-meta-data";
 
 export type DeepLinkPreviewData = {
   name: string;
@@ -199,4 +200,58 @@ export function getProfilePreview(
     username,
     image: getThumbnail(data.profilepicture),
   };
+}
+
+type ProductPreviewType = {
+  title: string;
+  description: string;
+  image?: string;
+  price: number;
+  oldPrice?: number;
+  currency: string;
+};
+
+export function getProductPreview(
+  product: ProductDataType,
+): ProductPreviewType {
+  const image = product.images.length
+    ? getProductImageUrl(product.images[0])
+    : undefined;
+
+  return {
+    title: product.productname,
+    description: product.description,
+    image,
+    price: product.saleprice,
+    oldPrice: product.oldprice || undefined,
+    currency: product.currency,
+  };
+}
+
+function getProductImageUrl(image: string): string | undefined {
+  try {
+    const parsedImage = JSON.parse(image) as ProductImageType;
+
+    return parsedImage.resolutionCaches[0]?.publicurl || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function getProductShareDescription(
+  product: ProductPreviewType,
+): string {
+  const price =
+    product.price !== undefined
+      ? `${product.currency}${product.price.toLocaleString()}`
+      : undefined;
+
+  const description = product.description
+    ?.replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 90);
+
+  return `${[price, description ? `${description}...` : undefined]
+    .filter(Boolean)
+    .join(" · ")}\nShop on Hizina.`;
 }
