@@ -13,7 +13,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={cn(
         "dark h-full antialiased",
-        nimbusSans.variable,
+        // nimbusSans.variable,
         helvetica.variable,
       )}
     >
