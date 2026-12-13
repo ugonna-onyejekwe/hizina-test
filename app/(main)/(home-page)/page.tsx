@@ -4,9 +4,10 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { page_routes } from "../../routes";
-import { APP_STORE_URLS } from "@/lib/constants";
 import PatternedBg from "@/components/custom/patterned-bg";
 import { Typography } from "@/components/ui/typography";
+import GooglePlay from "@/app/_components/download-app-btns/google-play";
+import AppleStore from "@/app/_components/download-app-btns/apple-store";
 
 export default function HomePage() {
   return (
@@ -14,25 +15,9 @@ export default function HomePage() {
       <Container className="flex items-center justify-between gap-12 max-md:flex-col-reverse max-md:gap-0 h-fit min-h-[90dvh]">
         <div className="flex-1">
           <section className="flex items-center mt-6 gap-3">
-            <a href={APP_STORE_URLS.apple} target="_blank">
-              <Image
-                src="/assets/hero/apple-store-btn.png"
-                alt="Apple store download"
-                className="w-[150px] h-10"
-                width={150}
-                height={150}
-              />
-            </a>
+            <AppleStore className="w-[140px] h-10" />
 
-            <a href={APP_STORE_URLS.android} target="_blank">
-              <Image
-                src="/assets/hero/google-play-btn.png"
-                alt="Play store download"
-                className="w-[150px] h-10"
-                width={150}
-                height={150}
-              />
-            </a>
+            <GooglePlay className="w-[140px] h-10" />
           </section>
 
           <Typography variant="h1" className="mt-6">

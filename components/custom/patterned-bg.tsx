@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import React, { ReactNode } from "react";
 
@@ -45,7 +46,7 @@ const PatternedBg = ({ children }: { children: ReactNode }) => {
       </div>
 
       {/* Foreground Content */}
-      <div className="relative z-10">{children}</div>
+      <div className={cn("relative z-10")}>{children}</div>
     </section>
   );
 };
