@@ -10,7 +10,7 @@ export const siteMetadata: Metadata = {
   },
 
   description:
-    "Hizina is an AI-powered social media platform for commerce, trending conversations, and connections.",
+    "Bring your social world to life on one platform. Build meaningful connections, discover unlimited products you love, and surprise friends, loved ones and creators with digital gifts.",
 
   icons: {
     icon: "/favicon.png",

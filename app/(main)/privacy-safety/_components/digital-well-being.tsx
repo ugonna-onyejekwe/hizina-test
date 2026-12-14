@@ -37,13 +37,13 @@ const DigitalWellBeing = () => {
           </div>
 
           <div className="flex-1 h-full  md:flex md:justify-start md:items-center ">
-            <div className="h-fit md:h-[80vh] flex items-center justify-center ">
+            <div className=" h-fit md:h-[80vh] flex items-center justify-center ">
               <Image
                 alt="Landing page image"
                 src="/assets/privacy-safety/wellbeing.png"
                 width={500}
                 height={500}
-                className="!w-fit h-fit max-h-[70vh] md:max-h-[80vh] "
+                className="w-auto h-auto max-w-full max-h-[70vh] md:max-h-[80vh] object-contain"
               />
             </div>
           </div>

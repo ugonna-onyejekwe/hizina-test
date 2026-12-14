@@ -1,9 +1,9 @@
-import AppleStore from "@/app/_components/download-app-btns/apple-store";
-import GooglePlay from "@/app/_components/download-app-btns/google-play";
+// import AppleStore from "@/app/_components/download-app-btns/apple-store";
+// import GooglePlay from "@/app/_components/download-app-btns/google-play";
 import LoopedPatternBg from "@/components/custom/looped-pattern-bg";
 import Container from "@/components/ui/container";
 import { Typography } from "@/components/ui/typography";
-import { Star } from "lucide-react";
+// import { Star } from "lucide-react";
 import Image from "next/image";
 
 const HeroSection = () => {
@@ -11,11 +11,11 @@ const HeroSection = () => {
     <LoopedPatternBg className="pb-10 md:pb-15 mt-10">
       <Container>
         <section className="flex max-lg:flex-col-reverse max-lg:gap-5 ">
-          <section className="flex-2">
-            <Typography variant="h2">
+          <section className="mx-auto max-w-4xl">
+            <Typography variant="h2" className="text-center">
               Everything Social, Everything Connected. One Platform
             </Typography>
-            <Typography variant="p">
+            <Typography variant="p" className="text-center mt-2">
               Discover a new way to connect, share conversations, explore
               trends, shop, and engage with your community. Everything you need
               to interact, discover, and experience more comes together in one
@@ -23,7 +23,7 @@ const HeroSection = () => {
             </Typography>
           </section>
 
-          <section className="flex-1 flex lg:justify-end">
+          {/* <section className="flex-1 flex lg:justify-end">
             <section className=" flex   flex-col gap-4">
               <section className="flex items-center gap-4 ">
                 <Image
@@ -59,7 +59,7 @@ const HeroSection = () => {
                 <GooglePlay className="w-[110px] h-8" />
               </section>
             </section>
-          </section>
+          </section> */}
         </section>
 
         <section className="mt-10 md:mt-20">
