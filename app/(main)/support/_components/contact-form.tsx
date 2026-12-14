@@ -70,7 +70,7 @@ export function ContactForm() {
     <form
       onSubmit={form.handleSubmit(onSubmit)}
       noValidate
-      className="space-y-4"
+      className="space-y-4 "
     >
       <FieldGroup className="grid gap-4 sm:grid-cols-2">
         <div className="col-span-2">

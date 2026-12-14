@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { SupportHero } from "./_components/support-hero";
 import { FaqSection } from "./_components/faq-section";
 import { ContactSection } from "./_components/contact-section";
-import Container from "@/components/ui/container";
 
 export const metadata: Metadata = {
   title: "Support | Hizina",
@@ -12,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function SupportPage() {
   return (
-    <Container>
+    <>
       <SupportHero />
       <FaqSection />
       <ContactSection />
-    </Container>
+    </>
   );
 }

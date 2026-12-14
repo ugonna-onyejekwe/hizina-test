@@ -1,13 +1,21 @@
+import LoopedPatternBg from "@/components/custom/looped-pattern-bg";
+import Container from "@/components/ui/container";
+import { Typography } from "@/components/ui/typography";
+
 export function SupportHero() {
   return (
-    <section className="mt-10 text-center">
-      <h2 className="text-center font-extrabold text-2xl md:text-4xl lg:text-4xl text_gradient">
-        Hizina support
-      </h2>
-      <p className="mx-auto mt-4 max-w-md txt">
-        Check the answers below first. If you still need help, or want to report
-        something, use the form at the bottom.
-      </p>
-    </section>
+    <LoopedPatternBg className="pt-10">
+      <Container className="py-20">
+        <section className="max-w-4xl mx-auto">
+          <Typography variant="h2" className="text-center mt-5">
+            Hizina Support.
+          </Typography>
+          <Typography variant="p" className="text-center mt-2">
+            Check the answers below first. If you still need help, or want to
+            report something, use the form at the bottom.
+          </Typography>
+        </section>
+      </Container>
+    </LoopedPatternBg>
   );
 }

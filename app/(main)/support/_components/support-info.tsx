@@ -16,7 +16,7 @@ function InfoIcon({ children }: { children: React.ReactNode }) {
 
 export function SupportInfo() {
   return (
-    <dl className="space-y-6 text-sm">
+    <dl className="space-y-6 text-sm flex-1">
       <div className="flex gap-3">
         <InfoIcon>
           <Mail className="size-4" />

@@ -5,26 +5,29 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { FAQ_GROUPS } from "../_libs/faqs";
+import { Typography } from "@/components/ui/typography";
+import Container from "@/components/ui/container";
 
 export function FaqSection() {
   return (
-    <section className="pt-16 md:pt-20">
-      <h3 className="font-bold  text-xl  md:text-2xl lg:text-3xl  text_gradient ">
-        Frequently asked questions
-      </h3>
+    <Container className="py-15 md:py-20">
+      <Typography variant="h2">Frequently Asked Questions</Typography>
 
-      <div className="mt-5 md:mt-8 space-y-5 md:space-y-8">
+      <div className="mt-8 space-y-10">
         {FAQ_GROUPS.map((group) => (
           <div key={group.title}>
-            <h3 className="mb-2 font-[family-name:var(--font-nimbus-sans)] text-sm font-bold text-zinc-500">
+            <Typography
+              variant="h4"
+              className="text-primary text-base lg:text-base"
+            >
               {group.title}
-            </h3>
-            <Accordion className="border-t border-white/10">
+            </Typography>
+            <Accordion className="border-none rounded-none ">
               {group.items.map((item) => (
                 <AccordionItem
                   key={item.question}
                   value={item.question}
-                  className="border-b border-white/10"
+                  className="border-b border-b-gray-600"
                 >
                   <AccordionTrigger className="py-4 text-left text-sm font-normal text-white hover:no-underline md:text-base">
                     {item.question}
@@ -38,6 +41,6 @@ export function FaqSection() {
           </div>
         ))}
       </div>
-    </section>
+    </Container>
   );
 }
