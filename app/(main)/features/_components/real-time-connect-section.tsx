@@ -70,7 +70,7 @@ const RealTimeConnectSection = () => {
         </section>
 
         <Button
-          className={"flex justify-self-center"}
+          className={"flex w-fit justify-self-center"}
           render={<Link href={page_routes.getApp} />}
           nativeButton={false}
         >
