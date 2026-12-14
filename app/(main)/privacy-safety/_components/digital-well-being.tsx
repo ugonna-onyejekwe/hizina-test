@@ -43,7 +43,7 @@ const DigitalWellBeing = () => {
                 src="/assets/privacy-safety/wellbeing.png"
                 width={500}
                 height={500}
-                className="w-fit h-fit max-h-[70vh] md:max-h-[80vh] "
+                className="!w-fit h-fit max-h-[70vh] md:max-h-[80vh] "
               />
             </div>
           </div>
