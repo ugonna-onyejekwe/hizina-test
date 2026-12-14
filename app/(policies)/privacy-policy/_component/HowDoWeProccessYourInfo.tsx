@@ -99,6 +99,18 @@ const HowDoWeProccessYourInfo = () => {
           </li>
 
           <li>
+            <b> To develop new products and use AI technologies.</b> We may use
+            your personal information to develop, test and improve existing and
+            new products, services and features. We may also use artificial
+            intelligence (AI) technologies to analyse this information, support
+            product development, personalise your experience and deliver
+            AI-powered features within our Services.
+            <br /> We will use only the information necessary for the stated
+            purpose, apply appropriate security and confidentiality safeguards
+            before using your information for a new purpose.
+          </li>
+
+          <li>
             <b>
               To determine the effectiveness of our marketing and promotional
               campaigns.{" "}
@@ -108,9 +120,9 @@ const HowDoWeProccessYourInfo = () => {
           </li>
 
           <li>
-            {`${(<b>To save or protect an individual's vital interest. </b>)}We may
+            <b>{`To save or protect an individual's vital interest.`} </b>We may
             process your information when necessary to save or protect an
-            individual’s vital interest, such as to prevent harm.`}
+            individual’s vital interest, such as to prevent harm.
           </li>
         </ul>
       </section>

@@ -3,6 +3,7 @@ import type {
   PostMetadata,
   ProfileMetadata,
 } from "@/types/metadata";
+import { ProductDataType, ProductImageType } from "@/types/products-meta-data";
 
 export type DeepLinkPreviewData = {
   name: string;
@@ -47,35 +48,76 @@ function getBestMedia(
 function getThumbnail(value: string): string | undefined {
   const metadata = parseMediaMetadata(value);
 
-  return metadata?.thumbnailurl || undefined;
+  const bestMedia = getBestMedia(metadata);
+
+  return metadata?.thumbnailurl || bestMedia?.url || undefined;
 }
+
+function formatEngagementCount(num: number): string {
+  if (num < 1000) return `${num}`;
+
+  const units = [
+    { value: 1_000_000_000, symbol: "B" },
+    { value: 1_000_000, symbol: "M" },
+    { value: 1_000, symbol: "K" },
+  ];
+
+  for (const unit of units) {
+    if (num >= unit.value) {
+      const formatted = (num / unit.value).toFixed(1).replace(/\.0$/, "");
+      return `${formatted}${unit.symbol}`;
+    }
+  }
+
+  return `${num}`;
+}
+
+function joinNaturally(parts: string[]): string {
+  if (parts.length === 0) return "";
+  if (parts.length === 1) return parts[0];
+  if (parts.length === 2) return `${parts[0]} and ${parts[1]}`;
+  return `${parts.slice(0, -1).join(" · ")} and ${parts[parts.length - 1]}`;
+}
+
+const MAX_ENGAGEMENT_LENGTH = 60;
 
 function getEngagementDescription(data: PostMetadata): string {
   const likes = data.likes ?? 0;
   const comments = data.comments ?? 0;
   const shares = data.shares ?? 0;
 
-  const parts: string[] = [];
+  const stats: { count: number; singular: string; plural: string }[] = [
+    { count: likes, singular: "like", plural: "likes" },
+    { count: comments, singular: "comment", plural: "comments" },
+    { count: shares, singular: "share", plural: "shares" },
+  ];
 
-  if (likes > 0) {
-    parts.push(`${likes} ${likes === 1 ? "like" : "likes"}`);
-  }
+  const buildParts = (items: typeof stats) =>
+    items
+      .filter((s) => s.count > 0)
+      .map(
+        (s) =>
+          `${formatEngagementCount(s.count)} ${s.count === 1 ? s.singular : s.plural}`,
+      );
 
-  if (comments > 0) {
-    parts.push(`${comments} ${comments === 1 ? "comment" : "comments"}`);
-  }
+  let parts = buildParts(stats);
 
-  if (shares > 0) {
-    parts.push(`${shares} ${shares === 1 ? "share" : "shares"}`);
+  // Trim lowest-priority stats (shares, then comments) until it fits nicely.
+  const droppable = [2, 1]; // indices into `stats`: shares, comments
+  let working = [...stats];
+  for (const idx of droppable) {
+    const candidate = joinNaturally(buildParts(working));
+    if (candidate.length <= MAX_ENGAGEMENT_LENGTH) break;
+    working = working.filter((_, i) => i !== idx);
   }
+  parts = buildParts(working);
 
   if (!parts.length) {
     return `A post by ${data.profileData.name || "a Hizina user"} on Hizina.`;
   }
 
-  return `${parts.join(", ")} — see what ${data.profileData.name || "this user"} shared on Hizina.`;
+  return joinNaturally(parts);
 }
-
 function getBrief(text: string, maxLength = 60): string {
   if (!text?.trim()) return "";
 
@@ -116,6 +158,30 @@ export function getPostPreview(data: PostMetadata): DeepLinkPreviewData & {
   };
 }
 
+function formatCount(n: number): string {
+  if (n < 1000) return `${n}`;
+  if (n < 1_000_000) return `${(n / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
+  if (n < 1_000_000_000)
+    return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+  return `${(n / 1_000_000_000).toFixed(1).replace(/\.0$/, "")}B`;
+}
+
+function getProfileDescription(
+  data: ProfileMetadata,
+  author: string,
+  username: string,
+): string {
+  const stats = [
+    data.followers ? `${formatCount(data.followers)} followers` : null,
+    data.numberofposts ? `${formatCount(data.numberofposts)} posts` : null,
+    data.following ? `${formatCount(data.following)} following` : null,
+  ].filter(Boolean);
+
+  return stats.length
+    ? `${stats.join(" · ")}`
+    : `${author} (@${username}) on Hizina. Discover their profile, connections, conversations, and interests.`;
+}
+
 export function getProfilePreview(
   data: ProfileMetadata,
 ): DeepLinkPreviewData & {
@@ -127,11 +193,78 @@ export function getProfilePreview(
   const username = data.username || "user";
 
   return {
-    title: `${author} (@${username}) | Hizina`,
-    description: `${author} (@${username}) on Hizina. Discover their profile, connections, conversations, and interests.`,
+    title: `${author} (@${username}) `,
+    description: getProfileDescription(data, author, username),
     author,
     name: author,
     username,
     image: getThumbnail(data.profilepicture),
   };
+}
+
+type ProductPreviewType = {
+  title: string;
+  description: string;
+  image?: string;
+  price: number;
+  oldPrice?: number;
+  currency: string;
+};
+
+export function getProductPreview(
+  product: ProductDataType,
+): ProductPreviewType {
+  const image = product.images.length
+    ? getProductImageUrl(product.images[0])
+    : undefined;
+
+  return {
+    title: product.productname,
+    description: product.description,
+    image,
+    price: product.saleprice,
+    oldPrice: product.oldprice || undefined,
+    currency: product.currency,
+  };
+}
+
+function getProductImageUrl(image: string): string | undefined {
+  try {
+    const parsedImage = JSON.parse(image) as ProductImageType;
+
+    return parsedImage.resolutionCaches[0]?.publicurl || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function getProductShareDescription(
+  product: ProductPreviewType,
+): string {
+  const price =
+    product.price !== undefined
+      ? `${product.currency}${product.price.toLocaleString()}`
+      : undefined;
+
+  const discount =
+    product.oldPrice !== undefined && product.price !== undefined
+      ? `${Math.round(
+          ((product.oldPrice - product.price) / product.oldPrice) * 100,
+        )}% off`
+      : undefined;
+
+  const firstLine = [price, discount].filter(Boolean).join(" · ");
+
+  const description = product.description
+    ?.replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 90);
+
+  return [
+    firstLine,
+    description ? `${description}...` : undefined,
+    "Shop on Hizina.",
+  ]
+    .filter(Boolean)
+    .join(" | ");
 }

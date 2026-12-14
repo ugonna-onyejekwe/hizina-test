@@ -8,24 +8,7 @@ export const APP_STORE_URLS = {
     "https://play.google.com/store/apps/details?id=com.gbikna.hizina&pli=1",
 };
 
-export const footerNav = [
-  {
-    path: page_routes.privacy_policy,
-    name: "Privacy Policy",
-  },
-  {
-    path: page_routes.cookie_policy,
-    name: "Cookie Policy",
-  },
-  {
-    path: page_routes.terms_and_condition,
-    name: "Terms",
-  },
-  {
-    path: page_routes.ChildSafetyPolicy,
-    name: "Child Safety Policy",
-  },
-];
+export const SUPPORT_EMAIL = "noreply@hizina.com";
 
 export const navlist = [
   {
@@ -36,8 +19,8 @@ export const navlist = [
     path: page_routes.privacy,
     name: "Privacy and safety",
   },
-  // {
-  //   path: "/",
-  //   name: "Help Centre",
-  // },
+  {
+    path: "/support",
+    name: "Support",
+  },
 ];

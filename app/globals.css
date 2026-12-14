@@ -67,7 +67,7 @@
 
   /* Muted surfaces/text */
   --muted: oklch(0.16 0 0);
-  --muted-foreground: oklch(0.68 0 0);
+  --muted-foreground: oklch(77.074% 0.00111 12.839);
 
   /* Interactive accent */
   --accent: oklch(0.22 0 0);
@@ -79,7 +79,7 @@
   /* Borders / inputs */
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.65 0.12 217);
+  --ring: hsla(217, 63%, 58%, 1);
 
   /* Charts */
   --chart-1: oklch(0.65 0.15 217);
@@ -112,7 +112,6 @@
   }
 
   html {
-    @apply font-sans;
     scroll-behavior: smooth;
     scroll-padding-top: 120px;
   }
@@ -126,21 +125,81 @@
     cursor: pointer;
   }
 
-  h1,
+  /* ***********************will be removed after all has been migrated */
+  /* h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
     @apply font-helvetica;
-  }
+  } */
 
   .txt {
     @apply text-[17px] text-muted-foreground font-normal;
   }
 
+  /* *************will be removed after all has been migrated */
+
+  /* 
   .text_gradient {
     @apply text-transparent bg-clip-text bg-[linear-gradient(-150deg,#FFF,#FF6F91,#FF9671,#C34BC6,#5B4BCE)];
+  } */
+
+  /* =========================================================
+    Gradient border
+   ========================================================= */
+  .gradient-border {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid #e5e7eb;
+    border-radius: inherit;
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1.5px;
+    border-radius: inherit;
+
+    background: conic-gradient(
+      from var(--gradient-angle, 0deg),
+      #a855f7,
+      #ec4899,
+      #fb923c,
+      #facc15,
+      #a855f7
+    );
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    transition: opacity 200ms ease;
+  }
+
+  .gradient-border:hover::before {
+    opacity: 1;
+    animation: gradient-spin 2.5s linear infinite;
+  }
+
+  @property --gradient-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  @keyframes gradient-spin {
+    to {
+      --gradient-angle: 360deg;
+    }
   }
 
   /* =========================================================
@@ -193,4 +252,14 @@
       height: 6px;
     }
   }
+}
+
+/* Hide scrollbar but keep scrolling enabled */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
 }
